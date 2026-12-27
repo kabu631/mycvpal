@@ -1,0 +1,381 @@
+\documentclass[11pt,a4paper]{article}
+
+% =========================================================
+% PACKAGES
+% =========================================================
+
+\usepackage[
+    a4paper,
+    left=2cm,
+    right=2cm,
+    top=1.8cm,
+    bottom=2cm
+]{geometry}
+
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{array}
+
+% =========================================================
+% COLORS
+% =========================================================
+
+\definecolor{accent}{RGB}{45,65,95}
+
+% =========================================================
+% GENERAL SETTINGS
+% =========================================================
+
+\pagestyle{empty}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.3em}
+
+\setlist[itemize]{
+    leftmargin=1.5em,
+    itemsep=2pt,
+    topsep=2pt
+}
+
+% =========================================================
+% SECTION STYLE
+% =========================================================
+
+\titleformat{\section}
+{\Large\bfseries\scshape\color{accent}}
+{}
+{0pt}
+{}
+[
+\vspace{-0.4em}
+{\color{accent}\rule{2.8cm}{0.7pt}}
+]
+
+\titlespacing*{\section}
+{0pt}
+{1.2em}
+{0.6em}
+
+% =========================================================
+% CUSTOM COMMANDS
+% =========================================================
+
+\newcommand{\cvitementry}[4]
+{
+\textbf{#1}
+\hfill
+\textit{#2}
+
+#3
+
+#4
+
+\vspace{0.7em}
+}
+
+\newcommand{\publication}[1]
+{
+\hangindent=1.5em
+\hangafter=1
+#1
+
+\vspace{0.4em}
+}
+
+% =========================================================
+\begin{document}
+% =========================================================
+
+% =========================================================
+% HEADER
+% =========================================================
+
+\begin{center}
+
+{\fontsize{24}{28}\selectfont\bfseries Dr. John Doe}
+
+\vspace{0.15cm}
+
+{\large Associate Professor of Computer Science}
+
+\vspace{0.15cm}
+
+Department of Computer Science \\
+University Name
+
+\vspace{0.25cm}
+
+john.doe@university.edu
+\quad • \quad
+ORCID: 0000-0000-0000-0000
+
+\vspace{0.15cm}
+
+Google Scholar
+\quad • \quad
+ResearchGate
+\quad • \quad
+Scopus Author ID
+
+\vspace{0.15cm}
+
+Kathmandu, Nepal
+
+\end{center}
+
+\vspace{0.2cm}
+
+{\color{accent}\rule{\textwidth}{0.8pt}}
+
+% =========================================================
+\section{Research Profile}
+% =========================================================
+
+Researcher specializing in cloud computing, cybersecurity,
+distributed systems, artificial intelligence, digital forensics,
+and secure computing infrastructure. Current work focuses on
+AI-driven cyber defense, scalable cloud architectures,
+and cybersecurity governance.
+
+% =========================================================
+\section{Research Interests}
+% =========================================================
+
+Cloud Security • Artificial Intelligence • Machine Learning •
+Cyber Threat Intelligence • Digital Forensics •
+Distributed Computing • Secure Systems •
+Cybersecurity Governance • Privacy Engineering
+
+% =========================================================
+\section{Academic Appointments}
+% =========================================================
+
+\cvitementry
+{Associate Professor}
+{2022 -- Present}
+{Department of Computer Science}
+{University Name}
+
+\cvitementry
+{Assistant Professor}
+{2018 -- 2022}
+{Department of Computer Science}
+{University Name}
+
+\cvitementry
+{Lecturer}
+{2014 -- 2018}
+{Department of Computer Science}
+{University Name}
+
+% =========================================================
+\section{Education}
+% =========================================================
+
+\cvitementry
+{Ph.D. in Computer Science}
+{2018}
+{University Name}
+{Dissertation:
+``Security Architecture for Cloud Computing Environments''}
+
+\cvitementry
+{M.Sc. in Information Technology}
+{2013}
+{University Name}
+{}
+
+\cvitementry
+{Bachelor of Computer Engineering}
+{2011}
+{Tribhuvan University}
+{}
+
+% =========================================================
+\section{Research Metrics}
+% =========================================================
+
+\begin{tabular}{p{5cm}p{5cm}}
+Google Scholar Citations & 1,250 \\
+h-index & 18 \\
+i10-index & 25 \\
+Scopus Citations & 920 \\
+\end{tabular}
+
+% =========================================================
+\section{Selected Publications}
+% =========================================================
+
+\publication{
+Doe, J., Smith, A. (2025).
+\textit{Secure Cloud Resource Allocation Using AI-Based Optimization}.
+IEEE Transactions on Cloud Computing,
+13(2), 115--130.
+}
+
+\publication{
+Doe, J., Brown, R. (2024).
+\textit{Zero Trust Security Architecture for Hybrid Clouds}.
+Future Generation Computer Systems,
+141, 88--102.
+}
+
+\publication{
+Doe, J. (2023).
+\textit{Machine Learning Approaches for Threat Detection}.
+Computers \& Security,
+128, 103141.
+}
+
+\publication{
+Doe, J., Sharma, P. (2023).
+\textit{Cloud Security Analytics Framework}.
+Proceedings of IEEE CLOUD.
+}
+
+% =========================================================
+\section{Research Grants}
+% =========================================================
+
+\cvitementry
+{Principal Investigator}
+{2025}
+{AI-Based Threat Intelligence Platform}
+{National Research Council, Funding: USD 75,000}
+
+\cvitementry
+{Co-Investigator}
+{2023}
+{Secure Smart Cities Infrastructure}
+{International Development Agency, Funding: USD 120,000}
+
+% =========================================================
+\section{Teaching Experience}
+% =========================================================
+
+\textbf{Graduate Courses}
+
+\begin{itemize}
+\item Advanced Cybersecurity
+\item Distributed Systems
+\item Cloud Architecture
+\item Research Methodology
+\end{itemize}
+
+\textbf{Undergraduate Courses}
+
+\begin{itemize}
+\item Computer Networks
+\item Operating Systems
+\item Database Systems
+\item Cloud Computing
+\item Cybersecurity Fundamentals
+\end{itemize}
+
+% =========================================================
+\section{Graduate Student Supervision}
+% =========================================================
+
+\textbf{Ph.D. Students}
+
+\begin{itemize}
+\item Student A (2024 -- Present)
+\item Student B (2023 -- Present)
+\end{itemize}
+
+\textbf{Master's Theses}
+
+\begin{itemize}
+\item AI-Based Intrusion Detection Framework (2025)
+\item Cloud Security Risk Assessment Model (2024)
+\item Secure IoT Communication Platform (2023)
+\end{itemize}
+
+% =========================================================
+\section{Invited Talks}
+% =========================================================
+
+\begin{itemize}
+\item Future of Cloud Security, International Cybersecurity Conference, 2025
+\item AI in Higher Education, National Research Symposium, 2024
+\item Cybersecurity Governance for Critical Infrastructure, 2023
+\end{itemize}
+
+% =========================================================
+\section{Professional Service}
+% =========================================================
+
+\begin{itemize}
+\item Reviewer, IEEE Transactions on Cloud Computing
+\item Reviewer, Computers \& Security
+\item Technical Program Committee Member, IEEE CLOUD
+\item Editorial Board Member, International Journal of Information Security
+\end{itemize}
+
+% =========================================================
+\section{Awards and Honors}
+% =========================================================
+
+\begin{itemize}
+\item Outstanding Research Award (2025)
+\item Best Paper Award, IEEE CLOUD (2024)
+\item Young Researcher Award (2022)
+\end{itemize}
+
+% =========================================================
+\section{Professional Memberships}
+% =========================================================
+
+\begin{itemize}
+\item IEEE Member
+\item ACM Member
+\item ISACA Member
+\end{itemize}
+
+% =========================================================
+\section{Technical Expertise}
+% =========================================================
+
+\begin{tabular}{>{\bfseries}p{4cm}p{10cm}}
+
+Programming &
+Python, Java, C++, R \\
+
+Cloud Platforms &
+Google Cloud Platform, AWS, Microsoft Azure \\
+
+Cybersecurity &
+SIEM, Digital Forensics, IAM, Incident Response,
+Penetration Testing \\
+
+Data Science &
+Machine Learning, Deep Learning, Data Analytics \\
+
+Operating Systems &
+Linux, Ubuntu, CentOS, Windows Server \\
+
+\end{tabular}
+
+% =========================================================
+\section{References}
+% =========================================================
+
+\textbf{Prof. Jane Smith}
+
+Department of Computer Science \\
+University Name \\
+jane.smith@university.edu
+
+\vspace{0.6cm}
+
+\textbf{Prof. Robert Brown}
+
+Department of Information Systems \\
+University Name \\
+robert.brown@university.edu
+
+% =========================================================
+\end{document}

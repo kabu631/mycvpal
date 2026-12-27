@@ -1,0 +1,152 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String    @id @default(cuid())
+  name             String?
+  email            String    @unique
+  emailVerified    DateTime?
+  image            String?   @db.Text
+  password         String?
+  plan             String    @default("free")
+  scans_used       Int       @default(0)
+  scans_limit      Int       @default(10)
+  role             String?
+  resetToken       String?
+  resetTokenExpiry DateTime?
+  created_at       DateTime  @default(now())
+  updated_at       DateTime  @updatedAt
+
+  resumes         Resume[]
+  jobApplications JobApplication[]
+  scanResults     ScanResult[]
+  interviewPreps  InterviewPrep[]
+  coverLetters    CoverLetter[]
+  cvDocuments     CvDocument[]
+  payments        Payment[]
+}
+
+model Resume {
+  id           String   @id @default(cuid())
+  userId       String
+  title        String
+  content_text String   @db.LongText
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scanResults ScanResult[]
+}
+
+model JobApplication {
+  id              String    @id @default(cuid())
+  userId          String
+  company         String
+  job_title       String
+  job_url         String?
+  job_description String?   @db.LongText
+  status          String    @default("saved")
+  match_score     Int?
+  notes           String?   @db.Text
+  interview_date  DateTime?
+  meeting_link    String?
+  contact_name    String?
+  contact_email   String?
+  created_at      DateTime  @default(now())
+  updated_at      DateTime  @updatedAt
+
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scanResults    ScanResult[]
+  interviewPreps InterviewPrep[]
+  coverLetters   CoverLetter[]
+}
+
+model ScanResult {
+  id                String   @id @default(cuid())
+  userId            String
+  resumeId          String
+  jobApplicationId  String
+  match_score       Int
+  missing_keywords  Json     @default("[]")
+  formatting_issues Json     @default("[]")
+  suggestions       Json     @default("[]")
+  created_at        DateTime @default(now())
+  updated_at        DateTime @updatedAt
+
+  user           User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  resume         Resume         @relation(fields: [resumeId], references: [id], onDelete: Cascade)
+  jobApplication JobApplication @relation(fields: [jobApplicationId], references: [id], onDelete: Cascade)
+}
+
+model InterviewPrep {
+  id               String   @id @default(cuid())
+  userId           String
+  jobApplicationId String?
+  behavioral       Json     @default("[]")
+  technical        Json     @default("[]")
+  company_research Json     @default("[]")
+  elevator_pitch   String   @db.Text @default("")
+  created_at       DateTime @default(now())
+  updated_at       DateTime @updatedAt
+
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  jobApplication JobApplication? @relation(fields: [jobApplicationId], references: [id], onDelete: SetNull)
+}
+
+model CoverLetter {
+  id               String   @id @default(cuid())
+  userId           String
+  jobApplicationId String
+  content          String   @db.LongText
+  created_at       DateTime @default(now())
+  updated_at       DateTime @updatedAt
+
+  user           User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  jobApplication JobApplication @relation(fields: [jobApplicationId], references: [id], onDelete: Cascade)
+}
+
+/// CVs created in the CV builder (structured data rendered to PDF/DOCX/LaTeX).
+model CvDocument {
+  id         String   @id @default(cuid())
+  userId     String
+  title      String   @default("My CV")
+  template   String   @default("classic")
+  data       Json
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+/// One-off Pro pass bought in NPR through Khalti or eSewa.
+/// Pro is active while a "paid" row has expiresAt in the future.
+model Payment {
+  id            String    @id @default(cuid())
+  userId        String
+  provider      String
+  status        String    @default("initiated")
+  amount        Int
+  currency      String    @default("NPR")
+  months        Int
+  /// Khalti pidx; for eSewa the transaction_uuid is this row's id.
+  providerRef   String?
+  /// Gateway transaction id / reference once paid.
+  transactionId String?
+  startsAt      DateTime?
+  expiresAt     DateTime?
+  created_at    DateTime  @default(now())
+  updated_at    DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status])
+  @@index([providerRef])
+}

@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "myCVpal Job Clipper",
+  "version": "1.0.0",
+  "description": "Clip and save job applications from LinkedIn, Indeed, and Glassdoor directly into your myCVpal Application Tracker.",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://localhost:3000/*",
+    "https://*.supabase.co/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "myCVpal Clipper"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.linkedin.com/*",
+        "*://*.indeed.com/*",
+        "*://*.glassdoor.com/*",
+        "*://*.glassdoor.co.in/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
